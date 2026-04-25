@@ -17,7 +17,7 @@ from app.db.database import Base
 # ── user ─────────────────────────────────────────────────────────────────────
 
 class User(Base):
-    __tablename__ = "user"
+    __tablename__ = "customer"
 
     id:           Mapped[int]      = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     name:         Mapped[str]      = mapped_column(String, nullable=False)
@@ -60,7 +60,7 @@ class UserTransaction(Base):
     __tablename__ = "user_transactions"
 
     id:               Mapped[int]          = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    user_id:          Mapped[int]          = mapped_column(BigInteger, ForeignKey("user.id"), nullable=False)
+    user_id:          Mapped[int]          = mapped_column(BigInteger, ForeignKey("customer.id"), nullable=False)
     biogas_plant:     Mapped[str]          = mapped_column(String, nullable=False)
     waste_deposited:  Mapped[str]          = mapped_column(String, nullable=False)   # e.g. "10 kg"
     transaction_type: Mapped[str]          = mapped_column(String, nullable=False)   # credit/debit
@@ -81,7 +81,7 @@ class RewardPreview(Base):
     __tablename__ = "reward_previews"
 
     id:              Mapped[int]           = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    user_id:         Mapped[int]           = mapped_column(BigInteger, ForeignKey("user.id"), nullable=False)
+    user_id:         Mapped[int]           = mapped_column(BigInteger, ForeignKey("customer.id"), nullable=False)
     plant_id:        Mapped[int]           = mapped_column(BigInteger, ForeignKey("biogas_plant.id"), nullable=False)
 
     weight_kg:       Mapped[float]         = mapped_column(Float, nullable=False)
