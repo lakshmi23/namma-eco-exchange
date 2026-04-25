@@ -56,3 +56,14 @@ async def update_plant_fill(
     await db.flush()
     return {"ok": True, "fill_pct": round(current_input_kg / plant.daily_capacity_kg * 100, 1)}
 
+@router.get("/{plant_id}/drop-off-points")
+async def get_drop_off_points(plant_id: int, db: AsyncSession = Depends(get_db)):
+    result = await db.execute(select(BiogasPlant).where(BiogasPlant.id == plant_id))
+    plant = result.scalar_one_or_none()
+    if not plant:
+        raise HTTPException(404, "Plant not found")
+    return {
+        "plant_id": plant_id,
+        "plant_name": plant.name,
+        "drop_off_points": plant.drop_off_points
+    }
