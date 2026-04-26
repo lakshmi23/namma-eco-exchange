@@ -78,3 +78,33 @@ class PricingHistoryResponse(BaseModel):
     history:               list[PricingHistoryPoint]
     current_multiplier:    float
     current_points_per_kg: float
+
+
+# ── Waste Classification ───────────────────────────────────────────────────
+
+class ImageRequest(BaseModel):
+    image_base64: str
+
+
+class MultiImageRequest(BaseModel):
+    images: list[str]
+
+
+class WasteClassificationResponse(BaseModel):
+    classification: str  # "organic" or "inorganic"
+    confidence: float    # Confidence score of the classification
+
+
+class WasteClassificationBatchResponse(BaseModel):
+    results: list[WasteClassificationResponse]
+    waste_ratio: float  # Ratio of organic waste to total images
+    garbageRating: float  # Ratio of organic waste images to total images sent
+
+
+# ── Groq API Key ─────────────────────────────────────────────────────────────
+
+class GroqAPIKeyRequest(BaseModel):
+    groq_api_key: str
+
+    class Config:
+        extra = "forbid"

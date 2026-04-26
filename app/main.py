@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.db.database import engine, Base
-from app.api.v1.endpoints import users, rewards, plants
+from app.api.v1.endpoints import users, rewards, plants, waste_classification
 
 
 @asynccontextmanager
@@ -19,7 +19,7 @@ app = FastAPI(
     title="Namma EcoExchange API",
     description="Organic waste → Green Points → Bio-Gas cylinders",
     version="1.0.0",
-    lifespan=lifespan,
+    # lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -29,9 +29,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(users.router,   prefix="/api/v1")
-app.include_router(rewards.router, prefix="/api/v1")
-app.include_router(plants.router,  prefix="/api/v1")
+app.include_router(users.router,      prefix="/api/v1")
+app.include_router(rewards.router,    prefix="/api/v1")
+app.include_router(plants.router,     prefix="/api/v1")
+app.include_router(waste_classification.router, prefix="/api/v1")  # includZe waste classification routes at the top level
 
 
 @app.get("/health")
