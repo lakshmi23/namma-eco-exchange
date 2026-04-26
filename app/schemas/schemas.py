@@ -26,6 +26,7 @@ class UserResponse(BaseModel):
     rewards:       Optional[int]
     loyalty_score: Optional[int]
     created_at:    datetime
+    total_garbage_weight: Optional[float]
 
 
 # ── Transaction ──────────────────────────────────────────────────────────────
@@ -108,3 +109,31 @@ class GroqAPIKeyRequest(BaseModel):
 
     class Config:
         extra = "forbid"
+
+
+# ── Reward calculation ────────────────────────────────────────────────────────
+
+class CalculateRewardRequest(BaseModel):
+    user_id:        int   = Field(..., description="ID of the user depositing waste")
+    garbage_weight: float = Field(..., gt=0, description="Weight of waste in kg")
+    garbage_score:  float = Field(..., ge=0.0, le=1.0, description="Quality score from vision AI (0.0–1.0)")
+
+
+class CalculateRewardResponse(BaseModel):
+    # User & plant context
+    user_id:        int
+    user_name:      str
+    plant_name:     str
+    demand_level:   str
+    plant_capacity: int
+    fill_percentage: float
+
+    # Reward breakdown
+    base_points:          float
+    demand_multiplier:    float
+    capacity_multiplier:  float
+    quality_multiplier:   float
+    loyalty_bonus_pct:    float
+    final_points:         int
+    updated_total_rewards: int
+    updated_total_garbage_weight: float
